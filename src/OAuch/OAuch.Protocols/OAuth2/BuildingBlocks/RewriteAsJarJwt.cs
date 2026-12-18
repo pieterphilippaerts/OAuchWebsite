@@ -3,9 +3,13 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace OAuch.Protocols.OAuth2.BuildingBlocks {
-    public class RewriteAsJwt : Processor<Dictionary<string, string?>, Dictionary<string, string?>> {
+    /// <summary>
+    /// Rewrites authorization parameters into a JAR request object JWT according to the current site settings.
+    /// </summary>
+    public class RewriteAsJarJwt : Processor<Dictionary<string, string?>, Dictionary<string, string?>> {
         public override Task<Dictionary<string, string?>?> Process(Dictionary<string, string?> value, IProvider tokenProvider, TokenResult tokenResult) {
-            OAuthHelper.RewriteAsJwt(tokenProvider.SiteSettings, value);
+            // JAR specification
+            OAuthHelper.RewriteAsJarJwt(tokenProvider.SiteSettings, value);
             return Task.FromResult<Dictionary<string, string?>?>(value);
         }
     }

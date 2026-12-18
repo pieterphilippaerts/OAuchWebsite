@@ -176,6 +176,10 @@
                             <text>To complete the results, please @Html.ActionLink("resume the test run", "Resume", new { id = Model.ResultId }).</text>
                         }
                     </p>
+                    if (Model.SettingsChanged)
+                    {
+                        <p class="text-danger">Please note: The site settings have been modified since the tests were initiated. Any tests still pending will proceed using the prior configuration.</p>
+                    }
                 }
                 @if (Model.Result.FailedTests > 0) {
                     <p>One or more test cases have crashed while testing the site. The results presented here may be incomplete. Please see the log file for details.</p>
@@ -254,9 +258,9 @@
                                 <ul>
                                     @foreach (var dc in Model.Result.DocumentCompliance) {
                                         if (dc.IsDocumentSupported) {
-                                            <li><strong>@Html.ActionLink(dc.Document.Id, "Info", "Documents", new { dc.Document.Id }, new { target = "_blank" })</strong> with an overall failure rate of @FlToS(dc.OverallScore.FailureRate) (@FlToS(dc.MustScore.FailureRate) - @FlToS(dc.ShouldScore.FailureRate) - @FlToS(dc.MayScore.FailureRate))</li>
+                                            <li><strong>@Html.ActionLink(dc.Document.FriendlyId, "Info", "Documents", new { dc.Document.Id }, new { target = "_blank" })</strong> with an overall failure rate of @FlToS(dc.OverallScore.FailureRate) (@FlToS(dc.MustScore.FailureRate) - @FlToS(dc.ShouldScore.FailureRate) - @FlToS(dc.MayScore.FailureRate))</li>
                                         } else {
-                                            <li><strong>@Html.ActionLink(dc.Document.Id, "Info", "Documents", new { dc.Document.Id }, new { target = "_blank" })</strong> is not supported</li>
+                                            <li><strong>@Html.ActionLink(dc.Document.FriendlyId, "Info", "Documents", new { dc.Document.Id }, new { target = "_blank" })</strong> is not supported</li>
                                         }
                                     }
                                 </ul>

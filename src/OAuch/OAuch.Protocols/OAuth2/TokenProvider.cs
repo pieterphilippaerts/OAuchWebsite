@@ -87,13 +87,16 @@ namespace OAuch.Protocols.OAuth2 {
         DeviceAuthorizationUri,
         TokenUri,
         VerificationUri,
-        RevocationUri
+        RevocationUri,
+        ParUri
     }
 
     public class TokenResult {
         public TokenResult() {
             //
         }
+        public string? ParRequestUri { get; set; }
+        public int? ParRequestUriTimeout { get; set; }
         public ServerResponse? AuthorizationResponse { get; set; }
         public HttpServerResponse? TokenResponse { get; set; }
         public IList<string> AllAccessTokens {
@@ -118,6 +121,8 @@ namespace OAuch.Protocols.OAuth2 {
         public string? RefreshToken => IsValid ? (TokenResponse?.RefreshToken ?? AuthorizationResponse?.RefreshToken) : null;
         public int? ExpiresIn => TokenResponse?.ExpiresIn ?? AuthorizationResponse?.ExpiresIn;
         public bool IsValid => (AuthorizationResponse == null || AuthorizationResponse.IsValid) && (TokenResponse == null || TokenResponse.IsValid);
+        public string? AuthorizationDPoPNonce { get; set; }
+        public string? ApiDPoPNonce { get; set; }
         public Exception? UnexpectedError {
             get {
                 if (_unexpected != null)
@@ -338,6 +343,7 @@ namespace OAuch.Protocols.OAuth2 {
         public bool HasIdentityTokens { get; set; }
         public bool HasAuthorizationCodes { get; set; }
         public bool HasRefreshTokens { get; set; }
+        public bool HasDPoPTokens { get; set; }
     }
 
     public class TokenProviderFactory {
@@ -355,6 +361,7 @@ namespace OAuch.Protocols.OAuth2 {
         public bool HasIdentityTokens => Info.HasIdentityTokens;
         public bool HasAuthorizationCodes => Info.HasAuthorizationCodes;
         public bool HasRefreshTokens => Info.HasRefreshTokens;
+        public bool HasDPoPTokens => Info.HasDPoPTokens;
 
         public TokenProvider CreateProvider(TestRunContext context) {
             if (Info.Settings == null)

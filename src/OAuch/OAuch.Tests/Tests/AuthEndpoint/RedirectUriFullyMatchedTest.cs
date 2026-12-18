@@ -44,7 +44,6 @@ namespace OAuch.Compliance.Tests.AuthEndpoint {
 
             var modContext = this.Context with {
                 SiteSettings = this.Context.SiteSettings with {
-
                     CallbackUri = this.Context.SiteSettings.CallbackUri?.AddQueryParameter("extra", "oauch")
                 }
             };

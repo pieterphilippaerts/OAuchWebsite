@@ -1,4 +1,7 @@
-﻿using OAuch.Compliance.Threats;
+﻿using OAuch.Compliance.Tests.AuthEndpoint;
+using OAuch.Compliance.Tests.DPoP;
+using OAuch.Compliance.Tests.ParEndpoint;
+using OAuch.Compliance.Threats;
 using OAuch.Shared.Enumerations;
 using System;
 using System.Collections.Generic;
@@ -105,7 +108,10 @@ namespace OAuch.Compliance {
                     new Threat_7009_2(),
                     new Threat_OIDC_2(),
                     new Threat_OIDC_16(),
-                    new Threat_MultiACConc()
+                    new Threat_MultiACConc(),
+                    new Threat_9126_7_2(),
+                    new Threat_9126_7_3(),
+                    new Threat_9126_7_5()
                     ];
                 return _threats;
             }
@@ -197,11 +203,6 @@ namespace OAuch.Compliance {
                                  },
                                  new TestRequirementLevel {
                                      Test  = Tests["OAuch.Compliance.Tests.AuthEndpoint.RedirectUriPathMatchedTest"],
-                                     RequirementLevel = RequirementLevels.Should,
-                                     LocationInDocument = "3.1.2.2. Registration Requirements"
-                                 },
-                                 new TestRequirementLevel {
-                                     Test  = Tests["OAuch.Compliance.Tests.AuthEndpoint.RedirectUriConfusionTest"],
                                      RequirementLevel = RequirementLevels.Should,
                                      LocationInDocument = "3.1.2.2. Registration Requirements"
                                  },
@@ -773,11 +774,6 @@ namespace OAuch.Compliance {
                                      LocationInDocument = "5.2.3.3.  Issue a 'client_id' Only in Combination with 'redirect_uri'"
                                  },
                                  new TestRequirementLevel {
-                                     Test  = Tests["OAuch.Compliance.Tests.AuthEndpoint.RedirectUriConfusionTest"],
-                                     RequirementLevel = RequirementLevels.Should,
-                                     LocationInDocument = "5.2.3.3.  Issue a 'client_id' Only in Combination with 'redirect_uri'"
-                                 },
-                                 new TestRequirementLevel {
                                      Test  = Tests["OAuch.Compliance.Tests.AuthEndpoint.InvalidRedirectTest"],
                                      RequirementLevel = RequirementLevels.Should,
                                      LocationInDocument = "5.2.3.5.  Validate Pre-Registered 'redirect_uri'"
@@ -947,12 +943,13 @@ namespace OAuch.Compliance {
                         //},
                         new OAuthDocument {
                             Id = "SecBCP",
-                            Name = "OAuth 2.0 Security Best Current Practice (draft 25)",
-                            Description = "This document describes best current security practice for OAuth 2.0. It updates and extends the OAuth 2.0 Security Threat Model to incorporate practical experiences gathered since OAuth 2.0 was published and covers new threats relevant due to the broader application of OAuth 2.0.",
-                            Url = "https://tools.ietf.org/html/draft-ietf-oauth-security-topics",
+                            FriendlyId = "RFC9700",
+                            Name = "Best Current Practice for OAuth 2.0 Security", // "OAuth 2.0 Security Best Current Practice (draft 25)",
+                            Description = "This document describes best current security practice for OAuth 2.0. It updates and extends the threat model and security advice given in RFCs 6749, 6750, and 6819 to incorporate practical experiences gathered since OAuth 2.0 was published and covers new threats relevant due to the broader application of OAuth 2.0. Further, it deprecates some modes of operation that are deemed less secure or even insecure.",
+                            Url = "https://datatracker.ietf.org/doc/html/rfc9700",
                             IsSupportedTest = "OAuch.Compliance.Tests.DocumentSupport.RFC6749SupportedTest",
-                            IsStandard = false,
-                            DocumentCategory = DocumentCategories.Draft,
+                            IsStandard = true,
+                            DocumentCategory = DocumentCategories.OAuth2,
                             DeprecatedFeatures  = [
                                 new TestRequirementLevel {
                                      Test  = Tests["OAuch.Compliance.Tests.Features.TokenFlowSupportedTest"],
@@ -1072,6 +1069,16 @@ namespace OAuch.Compliance {
                                      LocationInDocument = "4.1.3. Countermeasures"
                                  },
                                  new TestRequirementLevel {
+                                     Test  = Tests["OAuch.Compliance.Tests.ParEndpoint.IsParRequiredTest"],
+                                     RequirementLevel = RequirementLevels.May,
+                                     LocationInDocument = "4.1.3. Countermeasures"
+                                 },
+                                 new TestRequirementLevel {
+                                     Test  = Tests["OAuch.Compliance.Tests.AuthEndpoint.IsJarSupportedTest"],
+                                     RequirementLevel = RequirementLevels.May,
+                                     LocationInDocument = "4.1.3. Countermeasures"
+                                 },
+                                 new TestRequirementLevel {
                                      Test  = Tests["OAuch.Compliance.Tests.AuthEndpoint.ReferrerPolicyEnforcedTest"],
                                      RequirementLevel = RequirementLevels.May,
                                      LocationInDocument = "4.2.4. Countermeasures"
@@ -1126,16 +1133,16 @@ namespace OAuch.Compliance {
                                      RequirementLevel = RequirementLevels.Should,
                                      LocationInDocument = "4.15. Clickjacking"
                                  },
-                                 new TestRequirementLevel {
-                                     Test  = Tests["OAuch.Compliance.Tests.AuthEndpoint.AutomaticRedirectInvalidScopeTest"],
-                                     RequirementLevel = RequirementLevels.Should,
-                                     LocationInDocument = "4.17. Authorization Server Redirecting to Phishing Site"
-                                 },
-                                 new TestRequirementLevel {
-                                     Test  = Tests["OAuch.Compliance.Tests.AuthEndpoint.AutomaticRedirectInvalidResponseTypeTest"],
-                                     RequirementLevel = RequirementLevels.Should,
-                                     LocationInDocument = "4.17. Authorization Server Redirecting to Phishing Site"
-                                 },
+                                 //new TestRequirementLevel { // removed in final version of RFC9700
+                                 //    Test  = Tests["OAuch.Compliance.Tests.AuthEndpoint.AutomaticRedirectInvalidScopeTest"],
+                                 //    RequirementLevel = RequirementLevels.Should,
+                                 //    LocationInDocument = "4.17. Authorization Server Redirecting to Phishing Site"
+                                 //},
+                                 //new TestRequirementLevel { // removed in final version of RFC9700
+                                 //    Test  = Tests["OAuch.Compliance.Tests.AuthEndpoint.(AutomaticRedirectInvalidResponseTypeTest)"],
+                                 //    RequirementLevel = RequirementLevels.Should,
+                                 //    LocationInDocument = "4.17. Authorization Server Redirecting to Phishing Site"
+                                 //},
                             ]
                         },
                         new OAuthDocument {
@@ -1410,11 +1417,6 @@ namespace OAuch.Compliance {
                                      LocationInDocument = "5.2.2. Authorization server"
                                 },
                                 new TestRequirementLevel {
-                                     Test  = Tests["OAuch.Compliance.Tests.AuthEndpoint.RedirectUriConfusionTest"],
-                                     RequirementLevel = RequirementLevels.Must,
-                                     LocationInDocument = "5.2.2. Authorization server"
-                                },
-                                new TestRequirementLevel {
                                      Test  = Tests["OAuch.Compliance.Tests.AuthEndpoint.RedirectUriFullyMatchedTest"],
                                      RequirementLevel = RequirementLevels.Must,
                                      LocationInDocument = "5.2.2. Authorization server"
@@ -1436,7 +1438,7 @@ namespace OAuch.Compliance {
                                 },
                                 new TestRequirementLevel {
                                      Test  = Tests["OAuch.Compliance.Tests.Tokens.AuthorizationCodeEntropySugReqTest"],
-                                     RequirementLevel = RequirementLevels.Must,
+                                     RequirementLevel = RequirementLevels.Should,
                                      LocationInDocument = "5.2.2. Authorization server"
                                 },
                                 new TestRequirementLevel {
@@ -1446,7 +1448,7 @@ namespace OAuch.Compliance {
                                 },
                                 new TestRequirementLevel {
                                      Test  = Tests["OAuch.Compliance.Tests.Tokens.RefreshTokenEntropySugReqTest"],
-                                     RequirementLevel = RequirementLevels.Must,
+                                     RequirementLevel = RequirementLevels.Should,
                                      LocationInDocument = "5.2.2. Authorization server"
                                 },
                                 new TestRequirementLevel {
@@ -1456,7 +1458,7 @@ namespace OAuch.Compliance {
                                 },
                                 new TestRequirementLevel {
                                      Test  = Tests["OAuch.Compliance.Tests.Tokens.AccessTokenEntropySugReqTest"],
-                                     RequirementLevel = RequirementLevels.Must,
+                                     RequirementLevel = RequirementLevels.Should,
                                      LocationInDocument = "5.2.2. Authorization server"
                                 },
                                 new TestRequirementLevel {
@@ -1556,9 +1558,171 @@ namespace OAuch.Compliance {
                             ]
                         },
                         new OAuthDocument {
+                            Id = "RFC9126",
+                            Name = "Pushed Authorization Requests",
+                            Description = "This document defines the pushed authorization request (PAR) endpoint, which allows clients to push the payload of an OAuth 2.0 authorization request to the authorization server via a direct request and provides them with a request URI that is used as reference to the data in a subsequent call to the authorization endpoint.",
+                            Url = "https://datatracker.ietf.org/doc/html/rfc9126",
+                            IsSupportedTest = "OAuch.Compliance.Tests.DocumentSupport.RFC9126SupportedTest",
+                            IsStandard = true,
+                            DocumentCategory = DocumentCategories.OAuth2,
+                            DeprecatedFeatures  = [],
+                             Countermeasures= [
+                                 new TestRequirementLevel {
+                                     Test  = Tests["OAuch.Compliance.Tests.ParEndpoint.IsHttpsRequiredTest"],
+                                     RequirementLevel = RequirementLevels.Must,
+                                     LocationInDocument = "2. Pushed Authorization Request Endpoint"
+                                 },
+                                 new TestRequirementLevel {
+                                     Test  = Tests["OAuch.Compliance.Tests.ParEndpoint.IsParAuthenticationRequiredTest"],
+                                     RequirementLevel = RequirementLevels.May,
+                                     LocationInDocument = "2. Pushed Authorization Request Endpoint"
+                                 },
+                                 new TestRequirementLevel {
+                                     Test  = Tests["OAuch.Compliance.Tests.ParEndpoint.RequestUriEntropyMinReqTest"],
+                                     RequirementLevel = RequirementLevels.Should,
+                                     LocationInDocument = "2.2. Successful Response"
+                                 },                                 
+                                 new TestRequirementLevel {
+                                     Test  = Tests["OAuch.Compliance.Tests.ParEndpoint.RequestUriEntropySugReqTest"],
+                                     RequirementLevel = RequirementLevels.Must,
+                                     LocationInDocument = "2.2. Successful Response"
+                                 },
+                                 new TestRequirementLevel {
+                                     Test  = Tests["OAuch.Compliance.Tests.ParEndpoint.IsClientBoundToUriTest"],
+                                     RequirementLevel = RequirementLevels.Must,
+                                     LocationInDocument = "2.2. Successful Response"
+                                 },
+                                 new TestRequirementLevel {
+                                     Test  = Tests["OAuch.Compliance.Tests.ParEndpoint.AcceptsNewRedirectUriTest"],
+                                     RequirementLevel = RequirementLevels.May,
+                                     LocationInDocument = "2.4. Management of Client Redirect URIs"
+                                 },
+                                 new TestRequirementLevel {
+                                     Test  = Tests["OAuch.Compliance.Tests.ParEndpoint.RequiresNewRedirectUriAuthTest"],
+                                     RequirementLevel = RequirementLevels.Must,
+                                     LocationInDocument = "2.4. Management of Client Redirect URIs"
+                                 },
+                                 new TestRequirementLevel {
+                                     Test  = Tests["OAuch.Compliance.Tests.AuthEndpoint.IsJarSupportedTest"],
+                                     RequirementLevel = RequirementLevels.May,
+                                     LocationInDocument = "3. The 'request' Request Parameter"
+                                 },
+                                 new TestRequirementLevel {
+                                     Test  = Tests["OAuch.Compliance.Tests.AuthEndpoint.JarParametersInRequestTest"],
+                                     RequirementLevel = RequirementLevels.Must,
+                                     LocationInDocument = "3. The 'request' Request Parameter"
+                                 },
+                                 new TestRequirementLevel {
+                                     Test  = Tests["OAuch.Compliance.Tests.AuthEndpoint.IsJarSignatureCheckedTest"],
+                                     RequirementLevel = RequirementLevels.Must,
+                                     LocationInDocument = "3. The 'request' Request Parameter"
+                                 },
+                                 new TestRequirementLevel {
+                                     Test  = Tests["OAuch.Compliance.Tests.AuthEndpoint.IsJarSignatureRequiredTest"],
+                                     RequirementLevel = RequirementLevels.Should,
+                                     LocationInDocument = "3. The 'request' Request Parameter"
+                                 },
+                                 new TestRequirementLevel {
+                                     Test  = Tests["OAuch.Compliance.Tests.AuthEndpoint.ClientIdsCorrespondTest"],
+                                     RequirementLevel = RequirementLevels.Must,
+                                     LocationInDocument = "3. The 'request' Request Parameter"
+                                 },
+                                 new TestRequirementLevel {
+                                     Test  = Tests["OAuch.Compliance.Tests.ParEndpoint.RequestUriTimeoutTest"],
+                                     RequirementLevel = RequirementLevels.Must,
+                                     LocationInDocument = "4. Authorization Request"
+                                 },
+                                 new TestRequirementLevel {
+                                     Test  = Tests["OAuch.Compliance.Tests.ParEndpoint.IsRequestUriRevokedTest"],
+                                     RequirementLevel = RequirementLevels.Should,
+                                     LocationInDocument = "4. Authorization Request"
+                                 },
+                                 new TestRequirementLevel {
+                                     Test  = Tests["OAuch.Compliance.Tests.ParEndpoint.IsParRequiredTest"],
+                                     RequirementLevel = RequirementLevels.May,
+                                     LocationInDocument = "4. Authorization Request"
+                                 },
+
+                             ]
+                        },
+                        new OAuthDocument { // This document has not been finished yet
+                            Id = "RFC9449",
+                            Name = "Demonstrating Proof of Possession",
+                            Description = "This document describes a mechanism for sender-constraining OAuth 2.0 tokens via a proof-of-possession mechanism on the application level. This mechanism allows for the detection of replay attacks with access and refresh tokens.",
+                            Url = "https://datatracker.ietf.org/doc/html/rfc9449",
+                            IsSupportedTest = "OAuch.Compliance.Tests.DocumentSupport.RFC9449SupportedTest",
+                            IsStandard = true,
+                            DocumentCategory = DocumentCategories.OAuth2,
+                            DeprecatedFeatures  = [],
+                             Countermeasures= [
+                                 new TestRequirementLevel {
+                                     Test  = Tests["OAuch.Compliance.Tests.DPoP.IsDPoPSupportedTest"],
+                                     RequirementLevel = RequirementLevels.Must,
+                                     LocationInDocument = "5. DPoP Access Token Request"
+                                 },
+                                 new TestRequirementLevel {
+                                     Test  = Tests["OAuch.Compliance.Tests.DPoP.IsDPoPTokenRequiredTest"],
+                                     RequirementLevel = RequirementLevels.Must,
+                                     LocationInDocument = "7. Protected Resource Access"
+                                 },
+                                 new TestRequirementLevel {
+                                     Test  = Tests["OAuch.Compliance.Tests.DPoP.IsSignatureRequiredTest"],
+                                     RequirementLevel = RequirementLevels.Must,
+                                     LocationInDocument = "4.2. DPoP Proof JWT Syntax"
+                                 },
+                                 new TestRequirementLevel {
+                                     Test  = Tests["OAuch.Compliance.Tests.DPoP.IsExplicitTypingRequiredTest"],
+                                     RequirementLevel = RequirementLevels.Must,
+                                     LocationInDocument = "4.2. DPoP Proof JWT Syntax"
+                                 },
+                                 new TestRequirementLevel {
+                                     Test  = Tests["OAuch.Compliance.Tests.DPoP.HasRequiredClaimsTest"],
+                                     RequirementLevel = RequirementLevels.Must,
+                                     LocationInDocument = "4.2. DPoP Proof JWT Syntax"
+                                 },
+                             ]
+                        },
+                        new OAuthDocument { // This document has not been finished yet
+                            Id = "RFC9101", 
+                            Name = "JWT-Secured Authorization Request",
+                            Description = "This document introduces the ability to send request parameters in a JSON Web Token (JWT) instead, which allows the request to be signed with JSON Web Signature (JWS) and encrypted with JSON Web Encryption (JWE) so that the integrity, source authentication, and confidentiality properties of the authorization request are attained. Note that OAuch currently only supports JWS.",
+                            Url = "https://datatracker.ietf.org/doc/html/rfc9101",
+                            IsSupportedTest = "OAuch.Compliance.Tests.DocumentSupport.RFC9101SupportedTest",
+                            IsStandard = true,
+                            DocumentCategory = DocumentCategories.OAuth2,
+                            DeprecatedFeatures  = [],
+                             Countermeasures= [
+                                 new TestRequirementLevel {
+                                     Test  = Tests["OAuch.Compliance.Tests.AuthEndpoint.IsJarRequiredTest"],
+                                     RequirementLevel = RequirementLevels.Must,
+                                     LocationInDocument = "5. Authorization Request"
+                                 },
+                                 new TestRequirementLevel {
+                                     Test  = Tests["OAuch.Compliance.Tests.AuthEndpoint.IsJarSignatureCheckedTest"],
+                                     RequirementLevel = RequirementLevels.Must,
+                                     LocationInDocument = "6.2. JWS-Signed Request Object"
+                                 },
+                                 new TestRequirementLevel {
+                                     Test  = Tests["OAuch.Compliance.Tests.AuthEndpoint.IsJarSignatureRequiredTest"],
+                                     RequirementLevel = RequirementLevels.Must,
+                                     LocationInDocument = "5. Authorization Request"
+                                 },
+                                 new TestRequirementLevel {
+                                     Test  = Tests["OAuch.Compliance.Tests.AuthEndpoint.JarParametersInRequestTest"],
+                                     RequirementLevel = RequirementLevels.Must,
+                                     LocationInDocument = "4. Request Object"
+                                 },
+                                 new TestRequirementLevel {
+                                     Test  = Tests["OAuch.Compliance.Tests.AuthEndpoint.ClientIdsCorrespondTest"],
+                                     RequirementLevel = RequirementLevels.Must,
+                                     LocationInDocument = "5. Authorization Request"
+                                 },
+                             ]
+                        },
+                        new OAuthDocument {
                             Id = "AttsDefs",
                             Name = "OAuth2 Attacks & Defenses",
-                            Description = "This document contains a small set of test cases for attacks on OAuth implementations that are not covered by the other documents.",
+                            Description = "This document contains a set of test cases for attacks on OAuth implementations that are not covered by the other documents. In most cases, these attacks are made possible by exploiting implementation errors such as race conditions, instead of protocol-related errors.",
                             Url = "",
                             IsSupportedTest = "OAuch.Compliance.Tests.DocumentSupport.RFC6749SupportedTest",
                             IsStandard = false,
@@ -1619,7 +1783,12 @@ namespace OAuch.Compliance {
                                      Test  = Tests["OAuch.Compliance.Tests.Revocation.CanRefreshTokensBeRevokedTest"],
                                      RequirementLevel = RequirementLevels.Must,
                                      LocationInDocument = ""
-                                 }
+                                 },
+                                 new TestRequirementLevel {
+                                     Test  = Tests["OAuch.Compliance.Tests.AuthEndpoint.RedirectUriConfusionTest"],
+                                     RequirementLevel = RequirementLevels.Must,
+                                     LocationInDocument = ""
+                                }
                              ]
                         }
                     ];

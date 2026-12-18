@@ -10,18 +10,20 @@ Create a docker container from the image (with mapped HTTPS port) on local compu
    docker volume create oauch-volume
    docker run --name oauch -p 443:443 -v oauch-volume:/db oauch-image
 
+HTTPS: by default the container generates a self-signed certificate (kept in the volume). To use your own, mount it and set:
+   PFX: -v <certs-dir>:/certs -e Kestrel__Certificates__Default__Path=/certs/cert.pfx -e Kestrel__Certificates__Default__Password=<password>
+   PEM: -v <certs-dir>:/certs -e Kestrel__Certificates__Default__Path=/certs/cert.pem -e Kestrel__Certificates__Default__KeyPath=/certs/key.pem
+
 More info: https://learn.microsoft.com/en-us/dotnet/core/docker/build-container?tabs=windows
 
 
-Push image to docker hub:
+Build and push a multi-platform image (amd64, arm64, arm) in one go:
    docker login
-   docker tag oauch-image:latest <username>/oauch-image:latest
-   docker push <username>/oauch-image:latest
-   docker tag oauch-image:latest <username>/oauch-image:2023.1.1
-   docker push <username>/oauch-image:2023.1.1
-Where <username> is your docker hub username and 2023.1.1 is the version number
+   docker buildx create --name oauch-builder --driver docker-container --use
+   docker buildx build --pull --push -t pieterphilippaerts/oauch-image:latest -t pieterphilippaerts/oauch-image:2026.12.18 --platform linux/amd64,linux/arm64,linux/arm/v7 .
 
-More info: https://medium.com/codex/push-docker-image-to-docker-hub-acc978c76ad/
+Where <username> is your docker hub username and 2026.12.18 is the version number
+
 
 
 To download the official OAuch docker images, run:

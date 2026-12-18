@@ -1,6 +1,9 @@
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 using OAuch.Database;
+using OAuch.Helpers;
 using OAuch.Shared;
 using System;
 using System.Diagnostics;
@@ -53,9 +56,19 @@ namespace OAuch {
                 .ConfigureWebHostDefaults(webBuilder => {
                     webBuilder.UseStartup<Startup>();
 #if DEBUG
+                    // This certificate is a self-signed certificate loaded from the local certificate store. It is used for development purposes only. In production, a valid certificate should be used.
                     if (_certificate != null)
                         webBuilder.UseKestrel(options => options.ConfigureEndpointDefaults(listenOptions => listenOptions.UseHttps(_certificate)));
 #endif
+                    // If no certificate was configured (Kestrel:Certificates:Default), fall back to a self-signed certificate.
+                    // The dev certificate is not suitable here: it is not available in containers and it expires after a year.
+                    webBuilder.ConfigureKestrel((context, options) => {
+                        if (context.HostingEnvironment.IsDevelopment() || SelfSignedCertificateProvider.IsCertificateConfigured(context.Configuration))
+                            return;
+                        var logger = options.ApplicationServices.GetRequiredService<ILoggerFactory>().CreateLogger(typeof(SelfSignedCertificateProvider));
+                        var certificate = SelfSignedCertificateProvider.GetOrCreate(context.Configuration[SelfSignedCertificateProvider.StoragePathKey], logger);
+                        options.ConfigureHttpsDefaults(https => https.ServerCertificate = certificate);
+                    });
                 });
 
         private static void SetupExceptionHandling() {

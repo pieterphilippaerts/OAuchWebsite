@@ -36,7 +36,9 @@ namespace OAuch.Protocols.OAuth2 {
                 .Then(new AddPKCEChallenge(SiteSettings.PKCEDefault))
                 .Then(new AddResponseMode(DefaultResponseMode))
                 .Then(new AddNonce())
-                .Then(new RewriteAsJwt())
+                .Then(new AddDPoPThumbprint())
+                .Then(new RewriteAsJarJwt())
+                .Then(new PushAuthorizationRequest())
                 .Then(new BuildAuthorizationUrl())
                 .Then(new SendAuthorizationRedirect())
                 .Then(new GetServerResponseFromCallback(DefaultResponseMode))
@@ -45,6 +47,7 @@ namespace OAuch.Protocols.OAuth2 {
                 .Then(new AddRedirectUri())
                 .Then(new AddPKCEVerifier(SiteSettings.PKCEDefault))
                 .Then(new CreateTokenRequest())
+                .Then(new AddDPoPHeader())
                 .Then(new SendRequest(UriTypes.TokenUri))
                 .Then(new GetServerResponseFromHttpResponse())
                 .FinishTokenResponse();

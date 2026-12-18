@@ -29,9 +29,14 @@ namespace OAuch.Compliance.Tests.AuthEndpoint {
                 return;
             }
 
+            string callbackUriBase = new Uri(this.Context.SiteSettings.CallbackUri).GetLeftPart(UriPartial.Path);
+            if (callbackUriBase.EndsWith('/'))
+                callbackUriBase = callbackUriBase.TrimEnd('/');
+            callbackUriBase += "/Wrong";
+
             var modContext = this.Context with {
                 SiteSettings = this.Context.SiteSettings with {
-                    CallbackUri = "https://oauch.io/Callback/Wrong"
+                    CallbackUri = callbackUriBase
                 }
             };
             var provider = flows.CreateProviderWithStage<SendAuthorizationRedirect, string, ICallbackResult?>(modContext);

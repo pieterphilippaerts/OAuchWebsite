@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
 	  <Nullable>enable</Nullable>
 	  <LangVersion>latest</LangVersion>
 	<UserSecretsId>173b9686-0011-47d9-9750-4cc29bf30a2b</UserSecretsId>
@@ -34,9 +34,9 @@
   </ItemGroup>
 	
   <ItemGroup>
-    <PackageReference Include="Azure.Identity" Version="1.14.0" />
-      <PackageReference Include="Microsoft.AspNetCore.Authentication.Google" Version="9.0.5" />
-	  <PackageReference Include="Microsoft.AspNetCore.Authentication.MicrosoftAccount" Version="9.0.5" />
+    <PackageReference Include="Azure.Identity" Version="1.21.0" />
+      <PackageReference Include="Microsoft.AspNetCore.Authentication.Google" Version="11.0.1" />
+	  <PackageReference Include="Microsoft.AspNetCore.Authentication.MicrosoftAccount" Version="11.0.1" />
 	      <None Include="wwwroot\ms-icon-310x310.png">
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
@@ -45,55 +45,46 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.Extensions" Version="6.0.36" />
-    <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="9.0.5" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="11.0.1" />
     <PackageReference Include="Microsoft.AspNetCore.Razor.Language" Version="6.0.36" />
-    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="9.0.5" />
-    <PackageReference Include="Microsoft.Build.Tasks.Core" Version="17.14.8" />
-    <PackageReference Include="Microsoft.Build.Utilities.Core" Version="17.14.8" />
-    <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" Version="4.14.0">
+    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Build.Tasks.Core" Version="18.13.1" />
+    <PackageReference Include="Microsoft.Build.Utilities.Core" Version="18.13.1" />
+    <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" Version="5.13.0">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.CodeAnalysis.Common" Version="4.14.0" />
-    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="4.14.0" />
-    <PackageReference Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" Version="4.14.0" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.5">
+    <PackageReference Include="Microsoft.CodeAnalysis.Common" Version="5.13.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="5.13.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" Version="5.13.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.1">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Proxies" Version="9.0.5" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.5" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.5">
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="11.0.1">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.NET.StringTools" Version="17.14.8" />
-    <PackageReference Include="Microsoft.VisualStudio.Setup.Configuration.Interop" Version="3.14.2075" />
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-    <PackageReference Include="System.CodeDom" Version="9.0.5" />
-    <PackageReference Include="System.Collections.Immutable" Version="9.0.5" />
-    <PackageReference Include="System.Composition" Version="9.0.5" />
-    <PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.5" />
-    <PackageReference Include="System.Diagnostics.EventLog" Version="9.0.5" />
-    <PackageReference Include="System.Formats.Asn1" Version="9.0.5" />
-    <PackageReference Include="System.IO.Pipelines" Version="9.0.5" />
-    <PackageReference Include="System.Memory" Version="4.6.3" />
-    <PackageReference Include="System.Reflection.Metadata" Version="9.0.5" />
-    <PackageReference Include="System.Reflection.MetadataLoadContext" Version="9.0.5" />
-    <PackageReference Include="System.Resources.Extensions" Version="9.0.5" />
+    <PackageReference Include="System.Collections.Immutable" Version="11.0.1" />
+    <PackageReference Include="System.Diagnostics.EventLog" Version="11.0.1" />
     <PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="6.1.2" />
-    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="9.0.5" />
-    <PackageReference Include="System.Security.Cryptography.Xml" Version="9.0.5" />
-    <PackageReference Include="System.Security.Permissions" Version="9.0.5" />
-    <PackageReference Include="System.Text.Encoding.CodePages" Version="9.0.5" />
-    <PackageReference Include="System.Text.Encodings.Web" Version="9.0.5" />
-    <PackageReference Include="System.Threading.Channels" Version="9.0.5" />
-    <PackageReference Include="System.Threading.Tasks.Dataflow" Version="9.0.5" />
-    <PackageReference Include="System.Windows.Extensions" Version="9.0.5" />
-    <PackageReference Include="Microsoft.Build" Version="17.14.8" />
+    <PackageReference Include="System.Security.Cryptography.Xml" Version="11.0.1" />
+    <PackageReference Include="System.Text.Encoding.CodePages" Version="11.0.1" />
+    <PackageReference Include="Microsoft.NET.StringTools" Version="18.13.1" />
+    <PackageReference Include="Microsoft.VisualStudio.Setup.Configuration.Interop" Version="4.14.1008" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="System.CodeDom" Version="11.0.1" />
+    <PackageReference Include="System.Composition" Version="11.0.1" />
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="11.0.1" />
+    <PackageReference Include="System.Reflection.MetadataLoadContext" Version="11.0.1" />
+    <PackageReference Include="System.Resources.Extensions" Version="11.0.1" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="11.0.1" />
+    <PackageReference Include="System.Security.Permissions" Version="11.0.1" />
+    <PackageReference Include="System.Windows.Extensions" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Build" Version="18.13.1" />
 	<PackageReference Include="System.Threading.Tasks.Extensions" Version="4.6.3" />
 	<PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
-	<PackageReference Include="Microsoft.Data.SqlClient" Version="6.0.2" />
+	<PackageReference Include="Microsoft.Data.SqlClient" Version="8.0.0" />
   </ItemGroup>
 
   <ItemGroup>
