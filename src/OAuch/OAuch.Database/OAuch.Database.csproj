@@ -9,6 +9,7 @@
 
 	<ItemGroup>
     <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
     <PackageReference Include="Microsoft.Build.Tasks.Core" Version="18.13.1" />
     <PackageReference Include="Microsoft.Build.Utilities.Core" Version="18.13.1" />
     <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" Version="5.13.0">
@@ -22,7 +23,7 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.5">
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="11.0.1">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
@@ -46,7 +47,6 @@
   <PackageReference Include="System.Threading.Tasks.Extensions" Version="4.6.3" />
 	<PackageReference Include="Microsoft.EntityFrameworkCore.Proxies" Version="11.0.1" />
 	<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="11.0.1" />
-	<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="11.0.1" />
 </ItemGroup>
 
   <ItemGroup>
